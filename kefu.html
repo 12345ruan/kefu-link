@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>客服自动跳转</title>
+</head>
+<body>
+<div style="text-align:center;margin-top:50px;font-size:16px;">
+正在为您匹配客服，请稍候...
+</div>
+<script>
+// ========== 只改这里：填入你的三个企微客服链接 ==========
+const linkA = "https://work.weixin.qq.com/kfid/kfce186c347767ee5f9"; // 00:00–08:00
+const linkB = "https://work.weixin.qq.com/kfid/kfc7fc70d38b79fa369"; // 08:00–16:00
+const linkC = "https://work.weixin.qq.com/kfid/kfc10c7620cf3624b4b"; // 16:00–00:00
+// ==========================================================
+
+const now=new Date();
+const h=now.getHours();
+let url;
+
+if (h >= 0 && h < 8) {
+    url=linkA;
+} else if (h >= 8 && h < 16) {
+    url=linkB;
+} else {
+    url=linkC;
+}
+
+// 延迟 0.5 秒跳转
+setTimeout(function(){
+    window.location.href=url;
+}, 500);
+</script>
+</body>
+</html>
